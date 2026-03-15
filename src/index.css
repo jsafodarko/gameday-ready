@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-dark: #0A0A0A;
-  --color-dark-card: #141414;
-  --color-dark-hover: #1A1A1A;
+  --color-dark: #EBF4FA;
+  --color-dark-card: #FFFFFF;
+  --color-dark-hover: #F0F7FD;
   --color-accent: #FF6B2B;
   --color-accent-glow: rgba(255, 107, 43, 0.3);
   --color-nervous: #FFB347;
@@ -25,8 +25,8 @@
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #ffffff;
+  background-color: #EBF4FA;
+  color: #1a2332;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
@@ -64,10 +64,30 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes slide-up-delayed {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes unlock {
+  0% { opacity: 0; transform: rotate(-15deg) scale(0.5); }
+  60% { opacity: 1; transform: rotate(5deg) scale(1.1); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
 .animate-fade-in {
   animation: fade-in 0.4s ease-out forwards;
 }
 
 .animate-slide-up {
   animation: slide-up 0.5s ease-out forwards;
+}
+
+.animate-slide-up-delayed {
+  opacity: 0;
+  animation: slide-up-delayed 0.5s ease-out 0.3s forwards;
+}
+
+.animate-unlock {
+  animation: unlock 0.6s ease-out forwards;
 }

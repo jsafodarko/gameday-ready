@@ -1,7 +1,9 @@
-export default function UnlockScreen({ onFinish }) {
+import FlowLayout from "../FlowLayout";
+
+export default function UnlockScreen({ onBack, currentStep, totalSteps, onFinish }) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-dvh px-6 animate-fade-in text-center">
-      <div className="max-w-md mx-auto">
+    <FlowLayout onBack={onBack} currentStep={currentStep} totalSteps={totalSteps}>
+      <div className="animate-unlock">
         <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-8">
           <svg
             className="w-8 h-8 text-accent"
@@ -17,19 +19,19 @@ export default function UnlockScreen({ onFinish }) {
             />
           </svg>
         </div>
-
-        <h1 className="text-3xl font-bold text-white mb-4">
-          You did the work.
-        </h1>
-        <p className="text-xl text-gray-400 mb-10">Now go be a kid.</p>
-
-        <button
-          onClick={onFinish}
-          className="bg-accent hover:bg-accent/90 text-white font-bold text-lg px-10 py-4 rounded-2xl transition-all active:scale-95 shadow-lg shadow-accent/20"
-        >
-          Done
-        </button>
       </div>
-    </div>
+
+      <h1 className="text-3xl font-bold text-gray-900 mb-6">
+        You did the work.
+      </h1>
+      <p className="text-xl text-gray-400 mb-12">Now go be a kid.</p>
+
+      <button
+        onClick={onFinish}
+        className="w-full max-w-md bg-accent hover:bg-accent/90 text-white font-bold text-lg py-4 rounded-2xl transition-all active:scale-95 shadow-lg shadow-accent/20"
+      >
+        Done
+      </button>
+    </FlowLayout>
   );
 }

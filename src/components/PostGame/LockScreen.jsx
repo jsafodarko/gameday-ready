@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function LockScreen({ onProceed }) {
+export default function LockScreen({ onProceed, onClose }) {
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function LockScreen({ onProceed }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center px-6 animate-fade-in">
+    <div className="fixed inset-0 z-50 bg-gradient-to-b from-black via-gray-950 to-gray-900 flex flex-col items-center justify-center px-6 animate-fade-in">
       {/* Simulated lock screen */}
       <div className="text-center mb-12">
         <p className="text-gray-600 text-sm mb-2">
@@ -29,7 +29,18 @@ export default function LockScreen({ onProceed }) {
         <p className="text-6xl font-thin text-white tabular-nums">{time}</p>
       </div>
 
-      <div className="bg-dark-card/80 backdrop-blur-lg border border-gray-800 rounded-3xl p-8 max-w-sm w-full text-center">
+      <div className="relative bg-dark-card/80 backdrop-blur-lg border border-gray-800 rounded-3xl p-8 max-w-sm w-full text-center">
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-gray-600 hover:text-gray-400 transition-colors"
+          aria-label="Close"
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
         <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
           <svg
             className="w-6 h-6 text-accent"
@@ -46,10 +57,10 @@ export default function LockScreen({ onProceed }) {
           </svg>
         </div>
 
-        <h2 className="text-xl font-bold text-white mb-3">
+        <h2 className="text-xl font-bold text-white mb-4">
           Before you scroll
         </h2>
-        <p className="text-gray-400 mb-6 leading-relaxed">
+        <p className="text-gray-400 mb-8 leading-relaxed">
           Take 2 minutes to reflect on your game. You owe yourself that.
         </p>
 

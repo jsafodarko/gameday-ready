@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { breathingPattern, durationOptions, moodBreathingMessages } from "../../data/breathingPatterns";
+import FlowLayout from "../FlowLayout";
 
 const PHASES = [
   { key: "inhale", label: "Breathe in", duration: breathingPattern.inhale },
@@ -8,9 +9,7 @@ const PHASES = [
   { key: "holdOut", label: "Hold", duration: breathingPattern.holdOut },
 ];
 
-const CYCLE_DURATION = PHASES.reduce((sum, p) => sum + p.duration, 0);
-
-export default function BreathingExercise({ mood, onComplete }) {
+export default function BreathingExercise({ onBack, currentStep, totalSteps, mood, onComplete }) {
   const [duration, setDuration] = useState(null);
   const [timeLeft, setTimeLeft] = useState(0);
   const [phase, setPhase] = useState(0);
@@ -32,6 +31,13 @@ export default function BreathingExercise({ mood, onComplete }) {
       audioRef.current.play().then(() => setAudioPlaying(true)).catch(() => {});
     }
   }, [audioLoaded, audioPlaying]);
+
+  const endSession = useCallback(() => {
+    clearInterval(intervalRef.current);
+    setIsRunning(false);
+    if (audioRef.current) audioRef.current.pause();
+    onComplete();
+  }, [onComplete]);
 
   const startExercise = (secs) => {
     setDuration(secs);
@@ -89,44 +95,40 @@ export default function BreathingExercise({ mood, onComplete }) {
 
   if (!duration) {
     return (
-      <div className="flex flex-col min-h-dvh px-6 py-12 animate-fade-in">
-        <div className="flex-1 flex flex-col justify-center max-w-md mx-auto w-full text-center">
-          <p className="text-gray-500 text-sm uppercase tracking-widest mb-3">
-            Mental Warm-Up
-          </p>
-          <h2 className="text-2xl font-bold text-white mb-3">
-            {messages.intro}
-          </h2>
-          <p className="text-gray-400 mb-10">{messages.cue}</p>
+      <FlowLayout onBack={onBack} currentStep={currentStep} totalSteps={totalSteps}>
+        <p className="text-gray-500 text-sm uppercase tracking-widest mb-4">
+          Mental Warm-Up
+        </p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          {messages.intro}
+        </h2>
+        <p className="text-gray-400 mb-12">{messages.cue}</p>
 
-          <p className="text-gray-500 text-sm mb-4">How long?</p>
-          <div className="flex gap-3 justify-center">
-            {durationOptions.map((opt) => (
-              <button
-                key={opt.seconds}
-                onClick={() => startExercise(opt.seconds)}
-                className="flex-1 max-w-[120px] py-4 rounded-2xl border border-gray-800 bg-dark-card hover:border-accent hover:bg-accent/5 text-white font-semibold transition-all active:scale-95"
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+        <p className="text-gray-500 text-sm mb-6">How long?</p>
+        <div className="flex gap-3 justify-center">
+          {durationOptions.map((opt) => (
+            <button
+              key={opt.seconds}
+              onClick={() => startExercise(opt.seconds)}
+              className="flex-1 max-w-[120px] py-4 rounded-2xl border border-gray-200 bg-dark-card hover:border-accent hover:bg-accent/5 text-gray-900 font-semibold transition-all active:scale-95"
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
-      </div>
+      </FlowLayout>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-dvh px-6 py-12 animate-fade-in">
-      <div className="flex-1 flex flex-col items-center justify-center max-w-md mx-auto w-full">
+    <FlowLayout onBack={null} currentStep={currentStep} totalSteps={totalSteps} dark>
+      <div className="flex flex-col items-center">
         {/* Breathing circle */}
         <div className="relative w-64 h-64 flex items-center justify-center mb-10">
-          {/* Outer glow ring */}
           <div
             className="absolute inset-0 rounded-full border-2 border-accent/20 transition-transform duration-1000 ease-in-out"
             style={{ transform: `scale(${circleScale})` }}
           />
-          {/* Main circle */}
           <div
             className="w-48 h-48 rounded-full bg-accent/10 border border-accent/40 flex items-center justify-center transition-transform duration-1000 ease-in-out"
             style={{
@@ -151,7 +153,7 @@ export default function BreathingExercise({ mood, onComplete }) {
         </p>
 
         {/* Progress bar */}
-        <div className="w-full max-w-xs h-1 bg-gray-800 rounded-full overflow-hidden mb-8">
+        <div className="w-full max-w-sm h-1 bg-gray-800 rounded-full overflow-hidden mb-8">
           <div
             className="h-full bg-accent rounded-full transition-all duration-1000 ease-linear"
             style={{ width: `${progress}%` }}
@@ -159,42 +161,48 @@ export default function BreathingExercise({ mood, onComplete }) {
         </div>
 
         {/* Audio player */}
-        <div className="flex items-center gap-3">
-          <audio
-            ref={audioRef}
-            src="/src/assets/audio/track.mp3"
-            loop
-            onCanPlay={() => setAudioLoaded(true)}
-            onError={() => setAudioLoaded(false)}
-          />
-          <button
-            onClick={handleAudioToggle}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm transition-all ${
-              audioLoaded
-                ? "border-gray-700 text-gray-400 hover:text-white hover:border-gray-600"
-                : "border-gray-800 text-gray-700 cursor-not-allowed"
-            }`}
-            disabled={!audioLoaded}
-          >
-            {audioPlaying ? (
-              <>
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-                Pause
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-                {audioLoaded ? "Play Music" : "No audio loaded"}
-              </>
-            )}
-          </button>
-        </div>
+        {audioLoaded && (
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleAudioToggle}
+              className="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 text-sm transition-all"
+            >
+              {audioPlaying ? (
+                <>
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  Pause
+                </>
+              ) : (
+                <>
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  Play Music
+                </>
+              )}
+            </button>
+          </div>
+        )}
+
+        <audio
+          ref={audioRef}
+          src="/src/assets/audio/track.mp3"
+          loop
+          onCanPlay={() => setAudioLoaded(true)}
+          onError={() => setAudioLoaded(false)}
+        />
+
+        {/* End session button */}
+        <button
+          onClick={endSession}
+          className="text-gray-500 text-sm hover:text-gray-300 mt-8 transition-colors"
+        >
+          End session
+        </button>
       </div>
-    </div>
+    </FlowLayout>
   );
 }
