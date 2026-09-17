@@ -1,16 +1,40 @@
-# React + Vite
+# LockedIn
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mental prep app for young athletes to manage sports anxiety before and after games.
 
-Currently, two official plugins are available:
+Built for a 14-year-old who plays ball and would never open a wellness app, but will open something that helps them play better. Game prep on the surface, mental skills underneath. Lo-fi hip-hop, not whale sounds. Athlete stories from people who look like them. It meets kids where they already are, in the pregame mindset.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+*(Repo name is `gameday-ready`, the original working title. The product is LockedIn.)*
 
-## React Compiler
+## Why it exists
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+70% of kids quit organized sports by age 13, and a lot of them quit because the mental weight of competing got too heavy and nobody handed them tools for it. When they quit, they lose the structure, community, and identity sports gave them. Everyone in youth mental health is building for after the crisis. LockedIn is built for before it starts.
 
-## Expanding the ESLint configuration
+The mental side of youth sports isn't treated as a real problem by the people who fund youth sports. Coaches know it's there. Parents see it at home. LockedIn lives in the language of sports and competition so the stigma never gets a chance to stop a kid from using it.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## What it does
+
+- **Pre-game flow.** A guided check-in a player runs before a game to settle nerves and get locked in.
+- **Post-game flow.** A reflection routine for after the game, win or lose.
+- **Phone lock.** Requires a moment of reflection before a kid can jump back into social media after a game.
+- **Breathing exercise.** A guided breath with visual animation to bring the heart rate down.
+- **Athlete stories.** Real stories that normalize the struggle, matched to how the player is feeling.
+
+## Built with
+
+React + Vite. Runs on the phone as the primary surface.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite prints.
+
+## Status
+
+Working prototype. The pre-game and post-game flows, the phone-lock concept, the breathing animation, and mood-matched athlete stories are the core of the build. Actively iterating on design and tone.
+
+Part of the Chase Labs "Building with Claude" series, #005.
