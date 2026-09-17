@@ -35,6 +35,8 @@ Then open the local URL Vite prints.
 
 ## Status
 
-Working prototype. The pre-game and post-game flows, the phone-lock concept, the breathing animation, and mood-matched athlete stories are the core of the build. Actively iterating on design and tone.
+Early build, in active development. The pre-game and post-game flows are the
+foundation. The phone-lock mechanic, breathing animation, and mood-matched
+athlete stories are designed and in progress, being built out now.
 
-Part of the Chase Labs "Building with Claude" series, #005.
+Part of the Chase Labs "Building with Claude :)" series, #005.
